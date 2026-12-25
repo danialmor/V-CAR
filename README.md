@@ -16,6 +16,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-004 | Voice | Hands-free commands; Persian voice input desired, English UI | Proposed |
 | VC-005 | Driving feedback | Optional restrained motion-responsive gauge and audio cues for acceleration, braking and cornering; reliable sensor and permissions required | Proposed |
 | VC-006 | Nearby Music | Opt-in discovery of nearby V-CAR users who share now-playing metadata; request/join authorized playback and notify the host | Proposed |
+| VC-007 | Vehicle Telemetry | Read-only RPM, torque, fuel level and consumption, estimated remaining range, engine efficiency and temperatures where supported | Proposed |
 
 ## UI decisions
 
@@ -28,6 +29,13 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 - Share track title, artist and the authorized service track reference while sharing is active. The listener may choose to join or open the same track using their own authorized music-service playback; no copying, rebroadcasting or transferring protected audio. Real-time synchronization is an optional later capability only if the service permits it.
 - The host sees a low-distraction listener notification/count, with the ability to stop sharing or remove listeners. Respect revocation immediately. No unsolicited messages, persistent location history, or lookup of an individual vehicle.
 - Requests, setup, profile browsing and detailed discovery controls are parked-only; voice-first and discreet status during driving. Use short-lived session identifiers and minimal retained metadata. Provider integration, privacy permissions, safety, and network availability must be validated before implementation.
+
+## Vehicle Telemetry (VC-007)
+
+- Display engine RPM, reported/estimated torque (N·m), fuel level, instant and trip-average consumption, estimated distance-to-empty, engine coolant temperature and other supported vehicle temperatures.
+- Engine efficiency is a defined analysis metric, not a fictional sensor value. Distinguish reported signals, calculated estimates and unavailable signals; state the measurement units, source, timestamp and uncertainty. Remaining range is an estimate based on available fuel and recent consumption, never a guaranteed distance.
+- Investigate compatible authorized OBD-II adapter or manufacturer telemetry interfaces. Availability varies by vehicle, ECU and protocol. Prefer least-privilege read-only measurements; no ECU writes, setting changes, actuator control, code clearing or safety-critical control. Do not rely on V-CAR in place of the vehicle’s native gauges or warnings.
+- Keep only essential glanceable status during driving; full telemetry charts and configuration are parked-only. Do not publish vehicle or trip telemetry by default.
 
 ## Design safeguards
 
