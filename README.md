@@ -19,6 +19,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-007 | Vehicle Telemetry | Read-only RPM, torque, fuel level and consumption, estimated remaining range, engine efficiency and temperatures where supported | Proposed |
 | VC-008 | Power Reserve | Modern minimal gauge of available engine power margin, where reliable measured/model data are available | Proposed |
 | VC-009 | Gauge Studio | Select, reorder and switch between original gauge layouts; configurable presets | Proposed |
+| VC-010 | Adaptive Lighting Research | Future vehicle-detection and glare-reduction concept inspired by Audi Matrix LED/Adaptive Driving Beam | Research only |
 
 ## UI decisions
 
@@ -60,6 +61,12 @@ These are references for original V-CAR gauge design, not an instruction to copy
 - Modular gauge slots with selectable Power Reserve, Power Meter, G-force, torque, RPM, turbo boost, oil pressure, fuel consumption, hybrid energy and temperatures when the corresponding data is supported. Preserve map-first and voice-first priorities.
 - While parked, reorder gauges, choose a preset (Minimal, Efficiency, Vehicle Health), and preview alternative modern styles. Switch between saved presets via a simple action or voice when permitted by the driving-mode restrictions. No complex layout actions while driving.
 - The same underlying telemetry feeds each compatible presentation. Missing measurements are visibly unavailable, never invented. Use original designs, consistent units and readable contrast.
+
+## Adaptive Lighting Research (VC-010)
+
+- Goal: preserve useful road illumination while minimizing glare to oncoming and preceding vehicles, including occupants and mirror reflections. Audi Matrix LED is a relevant production reference: [Audi A3 official technical press information](https://uploads.audi-mediacenter.com/system/production/uploaded_files/30415/file/79fb4154fde2173845f46e67e3c6aac110561ffa/240409_Basisinfo_Audi_A3_PA_EN.pdf). [NHTSA ADB overview](https://www.nhtsa.gov/press-releases/nhtsa-allow-adaptive-driving-beam-headlights-new-vehicles-improving-safety-drivers).
+- Camera/LiDAR recognition and a visualization of occupied traffic regions are potential future research inputs; no claim that an ordinary Android display can control headlights. Initial scope: parked/off-road simulation and read-only visual research, with no live actuation or instructions to alter a headlight beam.
+- Any later vehicle-lighting system requires vehicle/OEM-compatible certified hardware, appropriate regulatory and photometric compliance in the market, qualified automotive engineering and independent safety validation. Driver's original lights and manual authority remain intact. Do not equate mirror height alone with a safe beam pattern.
 
 ## Design safeguards
 
