@@ -21,6 +21,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-009 | Gauge Studio | Select, reorder and switch between original gauge layouts; configurable presets | Proposed |
 | VC-010 | Adaptive Lighting Research | Future vehicle-detection and glare-reduction concept inspired by Audi Matrix LED/Adaptive Driving Beam, including bends, slopes and vehicles of different heights | Research only |
 | VC-011 | Cooperative Vehicle Context | Optional nearby exchange of coarse vehicle type and manufacturer-specified dimensions for non-safety research; no reliance for real headlamp control | Research only |
+| VC-012 | Vehicle Profile | First-run make, model, model year, variant, body style and manufacturer dimensions/engine specifications | Proposed |
 
 ## UI decisions
 
@@ -74,6 +75,12 @@ These are references for original V-CAR gauge design, not an instruction to copy
 - Study the V2V/V2X concept: opt-in, short-lived sharing of vehicle class (e.g. low passenger car, SUV, truck) and declared manufacturer-specified dimensions, with provenance and uncertainty. Use coarse non-identifying context; no plates, persistent track or identity. [USDOT V2X information](https://www.itskrs.its.dot.gov/benefits/essential-its/vehicle-to-everything-technology).
 - A declared model height does not measure actual relative elevation, road slope, suspension/loading, mirror and eye height, nonparticipating traffic, or moment-to-moment position. Network delay or missing data makes these messages insufficient for safe aiming. Do not output an actionable recommended lighting height or use shared profile data to command lamps.
 - Include curves and hills, two-way roads, and vehicles of different physical heights as future glare-reduction research scenarios; [Audi Q7 technical reference](https://www.audi-mediacenter.com/en/spacious-powerful-highly-comfortable-audi-q7-in-new-top-form-12059/download). Use only simulation or independently qualified automotive/OEM R&D for lighting behavior. An eventual certified vehicle system must work safely even when other vehicles lack V-CAR or data is unavailable or untrusted.
+
+## Vehicle Profile (VC-012)
+
+- During parked onboarding, select make, model, model year, body type, trim/variant and market/region (examples: Mercedes-Benz C-Class C200, BMW, Pride, Samand, Citroën 2CV). Model year and variant matter; do not assume one dimension per brand/model.
+- Populate verified manufacturer or authoritative specification values: nominal height, width, length, wheelbase, engine displacement, vehicle/engine type and other available technical details. Store units, source citation and revision date; unavailable values stay unknown. Permit explicit user correction for modified vehicles, with provenance clearly marked.
+- Vehicle Profile supplies telemetry context and optional coarse V2V metadata only if the owner enables exchange. Nominal factory height is not live relative height or mirror height, must not be used by itself for safety-critical light aiming, and is never assumed to identify a specific passing vehicle.
 
 ## Design safeguards
 
