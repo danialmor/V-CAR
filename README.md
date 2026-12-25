@@ -10,11 +10,15 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 
 | ID | Feature | Initial scope | Status |
 | --- | --- | --- | --- |
-| VC-001 | Home launcher | Glanceable large tiles, quick actions and minimal steps | Proposed |
+| VC-001 | Home launcher | Map-first dashboard with a prominent navigation surface, large quick-action tiles alongside and minimal steps | Proposed |
 | VC-002 | Navigation | Map, location, destination and compatible navigation app access | Proposed |
 | VC-003 | Media | Now playing, playback controls and compatible media app access | Proposed |
 | VC-004 | Voice | Hands-free commands; Persian voice input desired, English UI | Proposed |
 | VC-005 | Driving feedback | Optional restrained motion-responsive gauge and audio cues for acceleration, braking and cornering; reliable sensor and permissions required | Proposed |
+
+## UI decisions
+
+- **Map-first home:** the map is the main surface of the default dashboard. Other modules are compact secondary controls, not equal-priority home tiles.
 
 ## Design safeguards
 
