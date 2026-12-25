@@ -18,6 +18,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-006 | Nearby Music | Opt-in discovery of nearby V-CAR users who share now-playing metadata; request/join authorized playback and notify the host | Proposed |
 | VC-007 | Vehicle Telemetry | Read-only RPM, torque, fuel level and consumption, estimated remaining range, engine efficiency and temperatures where supported | Proposed |
 | VC-008 | Power Reserve | Modern minimal gauge of available engine power margin, where reliable measured/model data are available | Proposed |
+| VC-009 | Gauge Studio | Select, reorder and switch between original gauge layouts; configurable presets | Proposed |
 
 ## UI decisions
 
@@ -53,6 +54,12 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 - Ford Mustang: selectable auxiliary oil pressure, air/fuel ratio and vacuum/boost gauges — [official owner manual](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2408476&Uid=G2408475&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G2313619&userMarket=CAN&vFilteringEnabled=False&variantid=10123).
 
 These are references for original V-CAR gauge design, not an instruction to copy them or to add performance testing on public roads.
+
+## Gauge Studio (VC-009)
+
+- Modular gauge slots with selectable Power Reserve, Power Meter, G-force, torque, RPM, turbo boost, oil pressure, fuel consumption, hybrid energy and temperatures when the corresponding data is supported. Preserve map-first and voice-first priorities.
+- While parked, reorder gauges, choose a preset (Minimal, Efficiency, Vehicle Health), and preview alternative modern styles. Switch between saved presets via a simple action or voice when permitted by the driving-mode restrictions. No complex layout actions while driving.
+- The same underlying telemetry feeds each compatible presentation. Missing measurements are visibly unavailable, never invented. Use original designs, consistent units and readable contrast.
 
 ## Design safeguards
 
