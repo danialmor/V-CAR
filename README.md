@@ -44,6 +44,16 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 - If supported, show a measured or estimated current engine output versus an explicitly defined available-power reference under the current operating conditions. RPM, torque, engine characteristics and a validated reference are necessary; displacement alone cannot determine reserve. Label estimated, measured and unavailable data distinctly. Do not equate the gauge to safe acceleration or guaranteed performance.
 - Keep it calm and optional in driving mode; no reward for using all available power. Add detailed technical data only in the parked dashboard.
 
+## Instrument design references (research only)
+
+- Rolls-Royce Phantom: Power Reserve dial beside the speedometer — [official press kit](https://newsroom.rolls-roycemotorcars.com/102ex---phantom-experimental-electric-press-kit/).
+- Porsche Taycan: digital Power Meter rather than the rev counter, showing output and recuperation — [official interior design](https://newsroom.porsche.com/en/products/taycan/interior-design-18552.html).
+- Toyota hybrid: CHG / ECO / PWR indicator differentiates energy regeneration, economical operation and power demand — [owner manual](https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4%20prime/2023/om42e79u/ch03se010402).
+- Hyundai N: G-force, live torque, throttle and turbo-pressure gauges — [official performance gauge manual](https://ownersmanual.hyundai.com/ivi/STD_GEN5/AVNT/EUR/English/002_Features_nmode.html).
+- Ford Mustang: selectable auxiliary oil pressure, air/fuel ratio and vacuum/boost gauges — [official owner manual](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2408476&Uid=G2408475&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G2313619&userMarket=CAN&vFilteringEnabled=False&variantid=10123).
+
+These are references for original V-CAR gauge design, not an instruction to copy them or to add performance testing on public roads.
+
 ## Design safeguards
 
 - Prioritize road attention: readable, large touch targets, day/night appearance, speech-first interaction, minimal motion and no attention-demanding interactions while driving.
