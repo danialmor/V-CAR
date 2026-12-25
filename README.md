@@ -15,11 +15,19 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-003 | Media | Now playing, playback controls and compatible media app access | Proposed |
 | VC-004 | Voice | Hands-free commands; Persian voice input desired, English UI | Proposed |
 | VC-005 | Driving feedback | Optional restrained motion-responsive gauge and audio cues for acceleration, braking and cornering; reliable sensor and permissions required | Proposed |
+| VC-006 | Nearby Music | Opt-in discovery of nearby V-CAR users who share now-playing metadata; request/join authorized playback and notify the host | Proposed |
 
 ## UI decisions
 
 - **Map-first home:** the map is the main surface of the default dashboard. Other modules are compact secondary controls, not equal-priority home tiles.
 - **Interaction priority:** map first, then voice commands as the primary secondary control; music comes second. Voice should be available with one simple action. Media controls stay compact and subordinate.
+
+## Nearby Music (VC-006)
+
+- A driver can independently enable or disable discovery and music sharing. Off by default. Display only consenting nearby V-CAR sessions, with approximate proximity and an optional chosen nickname; never reveal plates, exact live routes, identity or precise location by default.
+- Share track title, artist and the authorized service track reference while sharing is active. The listener may choose to join or open the same track using their own authorized music-service playback; no copying, rebroadcasting or transferring protected audio. Real-time synchronization is an optional later capability only if the service permits it.
+- The host sees a low-distraction listener notification/count, with the ability to stop sharing or remove listeners. Respect revocation immediately. No unsolicited messages, persistent location history, or lookup of an individual vehicle.
+- Requests, setup, profile browsing and detailed discovery controls are parked-only; voice-first and discreet status during driving. Use short-lived session identifiers and minimal retained metadata. Provider integration, privacy permissions, safety, and network availability must be validated before implementation.
 
 ## Design safeguards
 
