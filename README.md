@@ -17,6 +17,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-005 | Driving feedback | Optional restrained motion-responsive gauge and audio cues for acceleration, braking and cornering; reliable sensor and permissions required | Proposed |
 | VC-006 | Nearby Music | Opt-in discovery of nearby V-CAR users who share now-playing metadata; request/join authorized playback and notify the host | Proposed |
 | VC-007 | Vehicle Telemetry | Read-only RPM, torque, fuel level and consumption, estimated remaining range, engine efficiency and temperatures where supported | Proposed |
+| VC-008 | Power Reserve | Modern minimal gauge of available engine power margin, where reliable measured/model data are available | Proposed |
 
 ## UI decisions
 
@@ -36,6 +37,12 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 - Engine efficiency is a defined analysis metric, not a fictional sensor value. Distinguish reported signals, calculated estimates and unavailable signals; state the measurement units, source, timestamp and uncertainty. Remaining range is an estimate based on available fuel and recent consumption, never a guaranteed distance.
 - Investigate compatible authorized OBD-II adapter or manufacturer telemetry interfaces. Availability varies by vehicle, ECU and protocol. Prefer least-privilege read-only measurements; no ECU writes, setting changes, actuator control, code clearing or safety-critical control. Do not rely on V-CAR in place of the vehicle’s native gauges or warnings.
 - Keep only essential glanceable status during driving; full telemetry charts and configuration are parked-only. Do not publish vehicle or trip telemetry by default.
+
+## Power Reserve (VC-008)
+
+- A modern, minimal percentage gauge inspired by the concept of remaining available power; not a copy of a luxury-car gauge or a speedometer.
+- If supported, show a measured or estimated current engine output versus an explicitly defined available-power reference under the current operating conditions. RPM, torque, engine characteristics and a validated reference are necessary; displacement alone cannot determine reserve. Label estimated, measured and unavailable data distinctly. Do not equate the gauge to safe acceleration or guaranteed performance.
+- Keep it calm and optional in driving mode; no reward for using all available power. Add detailed technical data only in the parked dashboard.
 
 ## Design safeguards
 
