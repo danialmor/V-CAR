@@ -31,7 +31,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 ## Nearby Music (VC-006)
 
 - A driver can independently enable or disable discovery and music sharing. Off by default. Display only consenting nearby V-CAR sessions, with approximate proximity and an optional chosen nickname; never reveal plates, exact live routes, identity or precise location by default.
-- Share track title, artist and the authorized service track reference while sharing is active. The listener may choose to join or open the same track using their own authorized music-service playback; no copying, rebroadcasting or transferring protected audio. Real-time synchronization is an optional later capability only if the service permits it.
+- Share track title, artist, playlist title and the authorized service track/playlist reference while sharing is active. Discovery scopes may include nearby, city and province (approximate/opt-in) when few local users exist. Allow selected playlists to be shared even if not currently playing, and optional notification when a first listener opens the shared playlist. Support compatible installed music apps such as Spotify and SoundCloud through authorized APIs and Android launch mechanisms only. The listener may choose to join or open the same track using their own authorized music-service playback; no copying, rebroadcasting or transferring protected audio. Real-time synchronization is an optional later capability only if the service permits it.
 - The host sees a low-distraction listener notification/count, with the ability to stop sharing or remove listeners. Respect revocation immediately. No unsolicited messages, persistent location history, or lookup of an individual vehicle.
 - Requests, setup, profile browsing and detailed discovery controls are parked-only; voice-first and discreet status during driving. Use short-lived session identifiers and minimal retained metadata. Provider integration, privacy permissions, safety, and network availability must be validated before implementation.
 
@@ -99,6 +99,6 @@ These are references for original V-CAR gauge design, not an instruction to copy
 
 Reference: [Android for Cars](https://developer.android.com/training/cars), [driver-focused design principles](https://developer.android.com/design/ui/cars/guides/foundations/design-principles).
 
-## Initial project state
+## 0.1.0 web prototype
 
-Concept and requirements only. No app, APK, simulator, vehicle connection, or deployment yet.
+Open [index.html](index.html) through a static server or GitHub Pages when enabled. The interactive web prototype includes the map-first home, voice and media demos, gauge selection and saved layouts, vehicle-profile form, Nearby Music playlist simulation, and research views. [Implementation report](docs/IMPLEMENTATION-REPORT.md) distinguishes working UI, simulation and pending integration. No native APK, actual vehicle connection, actual audio playback or road guidance.
