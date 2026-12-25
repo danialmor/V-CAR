@@ -32,7 +32,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 
 ## Vehicle Telemetry (VC-007)
 
-- Display engine RPM, reported/estimated torque (N·m), fuel level, instant and trip-average consumption, estimated distance-to-empty, engine coolant temperature and other supported vehicle temperatures.
+- Display engine RPM, reported/estimated torque (N·m), fuel level, instant and trip-average consumption, estimated distance-to-empty, engine coolant temperature, cabin interior temperature, outside ambient temperature and other supported vehicle temperatures. Keep these separate. Label each signal’s sensor/source; an online weather estimate is not a measured outside or cabin temperature.
 - Engine efficiency is a defined analysis metric, not a fictional sensor value. Distinguish reported signals, calculated estimates and unavailable signals; state the measurement units, source, timestamp and uncertainty. Remaining range is an estimate based on available fuel and recent consumption, never a guaranteed distance.
 - Investigate compatible authorized OBD-II adapter or manufacturer telemetry interfaces. Availability varies by vehicle, ECU and protocol. Prefer least-privilege read-only measurements; no ECU writes, setting changes, actuator control, code clearing or safety-critical control. Do not rely on V-CAR in place of the vehicle’s native gauges or warnings.
 - Keep only essential glanceable status during driving; full telemetry charts and configuration are parked-only. Do not publish vehicle or trip telemetry by default.
