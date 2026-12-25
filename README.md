@@ -19,7 +19,8 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 | VC-007 | Vehicle Telemetry | Read-only RPM, torque, fuel level and consumption, estimated remaining range, engine efficiency and temperatures where supported | Proposed |
 | VC-008 | Power Reserve | Modern minimal gauge of available engine power margin, where reliable measured/model data are available | Proposed |
 | VC-009 | Gauge Studio | Select, reorder and switch between original gauge layouts; configurable presets | Proposed |
-| VC-010 | Adaptive Lighting Research | Future vehicle-detection and glare-reduction concept inspired by Audi Matrix LED/Adaptive Driving Beam | Research only |
+| VC-010 | Adaptive Lighting Research | Future vehicle-detection and glare-reduction concept inspired by Audi Matrix LED/Adaptive Driving Beam, including bends, slopes and vehicles of different heights | Research only |
+| VC-011 | Cooperative Vehicle Context | Optional nearby exchange of coarse vehicle type and manufacturer-specified dimensions for non-safety research; no reliance for real headlamp control | Research only |
 
 ## UI decisions
 
@@ -67,6 +68,12 @@ These are references for original V-CAR gauge design, not an instruction to copy
 - Goal: preserve useful road illumination while minimizing glare to oncoming and preceding vehicles, including occupants and mirror reflections. Audi Matrix LED is a relevant production reference: [Audi A3 official technical press information](https://uploads.audi-mediacenter.com/system/production/uploaded_files/30415/file/79fb4154fde2173845f46e67e3c6aac110561ffa/240409_Basisinfo_Audi_A3_PA_EN.pdf). [NHTSA ADB overview](https://www.nhtsa.gov/press-releases/nhtsa-allow-adaptive-driving-beam-headlights-new-vehicles-improving-safety-drivers).
 - Camera/LiDAR recognition and a visualization of occupied traffic regions are potential future research inputs; no claim that an ordinary Android display can control headlights. Initial scope: parked/off-road simulation and read-only visual research, with no live actuation or instructions to alter a headlight beam.
 - Any later vehicle-lighting system requires vehicle/OEM-compatible certified hardware, appropriate regulatory and photometric compliance in the market, qualified automotive engineering and independent safety validation. Driver's original lights and manual authority remain intact. Do not equate mirror height alone with a safe beam pattern.
+
+## Cooperative Vehicle Context (VC-011)
+
+- Study the V2V/V2X concept: opt-in, short-lived sharing of vehicle class (e.g. low passenger car, SUV, truck) and declared manufacturer-specified dimensions, with provenance and uncertainty. Use coarse non-identifying context; no plates, persistent track or identity. [USDOT V2X information](https://www.itskrs.its.dot.gov/benefits/essential-its/vehicle-to-everything-technology).
+- A declared model height does not measure actual relative elevation, road slope, suspension/loading, mirror and eye height, nonparticipating traffic, or moment-to-moment position. Network delay or missing data makes these messages insufficient for safe aiming. Do not output an actionable recommended lighting height or use shared profile data to command lamps.
+- Include curves and hills, two-way roads, and vehicles of different physical heights as future glare-reduction research scenarios; [Audi Q7 technical reference](https://www.audi-mediacenter.com/en/spacious-powerful-highly-comfortable-audi-q7-in-new-top-form-12059/download). Use only simulation or independently qualified automotive/OEM R&D for lighting behavior. An eventual certified vehicle system must work safely even when other vehicles lack V-CAR or data is unavailable or untrusted.
 
 ## Design safeguards
 
