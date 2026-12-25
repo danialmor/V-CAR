@@ -19,6 +19,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 ## UI decisions
 
 - **Map-first home:** the map is the main surface of the default dashboard. Other modules are compact secondary controls, not equal-priority home tiles.
+- **Interaction priority:** map first, then voice commands as the primary secondary control; music comes second. Voice should be available with one simple action. Media controls stay compact and subordinate.
 
 ## Design safeguards
 
@@ -32,7 +33,7 @@ An original, English-first V-CAR interface inspired by the simplicity of in-car 
 
 1. Confirm Android head-unit OS, display resolution, GPS, audio and sensor availability.
 2. Build a static dashboard prototype and native launcher shell; validate on emulator and parked hardware.
-3. Add navigation/media integrations, then permission-aware voice and telemetry.
+3. Add navigation and permission-aware voice controls first; then media integration and optional telemetry.
 4. Maintain an issue-based feature backlog. Mark features implemented only after testing.
 
 Reference: [Android for Cars](https://developer.android.com/training/cars), [driver-focused design principles](https://developer.android.com/design/ui/cars/guides/foundations/design-principles).
