@@ -1,7 +1,7 @@
 name: V-CAR UI smoke
 on:
   push:
-    branches: [main, feature/ui-0.1.0, feature/gauge-studio-020, feature/global-best-sellers-021]
+    branches: [main, feature/ui-0.1.0, feature/gauge-studio-020, feature/global-best-sellers-021, feature/historical-library-022]
   workflow_dispatch:
 permissions:
   contents: read
