@@ -25,13 +25,34 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  await page.locator('#shareToggle').click();assert.equal(await page.locator('#nearbyCards article').count(),0);
  await page.locator('[data-tab=gauges]').click();await page.locator('[data-preset=health]').click();await page.locator('#saveGauges').click();assert.match(await page.locator('#gaugeStatus').innerText(),/saved/);
  await page.reload({waitUntil:'domcontentloaded'});assert.match(await page.locator('#homeGauges').innerText(),/Oil Pressure/);
- await page.locator('#mode').click();assert.equal(await page.locator('[data-tab=gauges]').isDisabled(),true);assert.equal(await page.locator('[data-tab=vehicle]').isDisabled(),true);await page.locator('#mode').click();
+ await page.locator('[data-tab=gauges]').click();
+ assert.equal(await page.locator('#skinPreviews [data-skin-choice]').count(),7);
+ assert.equal(await page.locator('#gaugeEditor [data-gauge-skin]').count(),29);
+ await page.locator('[data-preset=sport]').click();assert.equal(await page.locator('#skinDefault').inputValue(),'vector');assert.equal(await page.locator('#skinTone').inputValue(),'red');
+ await page.locator('[data-gauge-skin=rpm]').selectOption('analog');await page.locator('#skinMetric').selectOption('rpm');
+ const oldNeedle=await page.locator('#skinPreviews [data-skin-choice=analog] .g-needle').getAttribute('x2');
+ await page.locator('#sampleSkinValues').click();assert.notEqual(await page.locator('#skinPreviews [data-skin-choice=analog] .g-needle').getAttribute('x2'),oldNeedle);
+ await page.locator('#saveGauges').click();await page.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('#homeGauges [data-metric=rpm]').getAttribute('data-skin'),'analog');
+ assert.equal(await page.locator('#homeGauges [data-metric=speed]').getAttribute('data-skin'),'vector');
+ await page.locator('[data-tab=vehicle]').click();assert.equal(await page.locator('#allGauges [data-metric]').count(),29);assert.match(await page.locator('#allGauges [data-metric=transmissionTemp]').innerText(),/Transmission Oil Temperature/);
+ await page.locator('[data-tab=gauges]').click();await page.locator('[data-preset=health]').click();await page.locator('#saveGauges').click();
+ await page.locator('[data-preset=sport]').click();await page.screenshot({path:'gauge-sport.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:'gauge-mobile.png',fullPage:true});await page.setViewportSize({width:1280,height:720});
+
+ await page.locator('#mode').click();assert.equal(await page.locator('[data-tab=gauges]').isDisabled(),true);assert.equal(await page.locator('[data-tab=vehicle]').isDisabled(),true);assert.equal(await page.locator('[data-tab=library]').isDisabled(),true);await page.locator('#mode').click();
  await page.locator('[data-tab=profile]').click();await page.locator('#make').selectOption('Mercedes-Benz');await page.locator('#model').fill('C200');await page.locator('#height').fill('1450');await page.locator('#previewProfile').click();assert.match(await page.locator('#profilePreview').innerText(),/1450/);assert.match(await page.locator('#profilePreview').innerText(),/unverified/);
  await page.locator('[data-tab=research]').click();await page.locator('#v2vDemo').click();assert.match(await page.locator('#v2vResult').innerText(),/No location sharing/);
- await page.locator('[data-tab=report]').click();assert.equal(await page.locator('#reportRows tr').count(),12);
- await page.locator('[data-tab=about]').click();assert.match(await page.locator('#page-about').innerText(),/0.1.0/);assert.equal(await page.locator('.nav button').last().getAttribute('data-tab'),'about');
+ await page.locator('[data-tab=report]').click();assert.equal(await page.locator('#reportRows tr').count(),13);
+ await page.locator('[data-tab=library]').click();assert.match(await page.locator('#libPeriod').innerText(),/January–October/);
+ await page.locator('#libBrand'+'s [data-lib-brand="Toyota"]').click();assert.match(await page.locator('#libDetail').innerText(),/Corolla/);
+ await page.locator('#libYear').selectOption('2025');await page.locator('#libSearch').fill('Porsche');await page.locator('#libBrands [data-lib-brand="Porsche"]').click();assert.match(await page.locator('#libDetail').innerText(),/84,328/);
+ await page.locator('#libYear').selectOption('2021');assert.match(await page.locator('#libDetail').innerText(),/No model/);
+ await page.locator('#libSearch').fill('Lamborghini');await page.locator('#libYear').selectOption('2025');await page.locator('#libBrands [data-lib-brand="Lamborghini"]').click();assert.match(await page.locator('#libDetail').innerText(),/7,808/);
+ await page.screenshot({path:'car-library.png',fullPage:true});
+ await page.locator('[data-tab=about]').click();assert.match(await page.locator('#page-about').innerText(),/0.2.0/);assert.equal(await page.locator('.nav button').last().getAttribute('data-tab'),'about');
  await page.setViewportSize({width:390,height:844});await page.locator('[data-tab=drive]').click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:'mobile.png',fullPage:true});
- assert.deepEqual(errors,[]);console.log('PASS: responsive map-first layout, voice, opt-in playlist simulation, saved presets, parked restrictions, manual vehicle profile, research and feature report.');
+ assert.deepEqual(errors,[]);console.log('PASS: responsive map-first layout, voice, opt-in playlist simulation, saved presets, seven skins, 29 instruments, moving needle, individual and global skin persistence, parked restrictions, manual vehicle profile, research and feature report.');
  await context.close();
  // Check real map script/tiles only in ordinary visible demo viewport. Source failure does not invalidate the offline fallback.
  const online=await browser.newContext({viewport:{width:1000,height:650}});const live=await online.newPage();await live.goto(url,{waitUntil:'domcontentloaded',timeout:30000});try{await live.waitForFunction(()=>document.querySelector('#mapStatus').textContent.includes('OpenStreetMap'),{},{timeout:20000});console.log('Map source: live OpenStreetMap tile rendered.');await live.screenshot({path:'map-online.png'});}catch{console.log('Map source remains unverified in runner; fallback available: '+await live.locator('#mapStatus').innerText());}await online.close();
