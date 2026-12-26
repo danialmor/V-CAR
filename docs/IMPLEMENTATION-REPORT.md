@@ -1,4 +1,4 @@
-# V-CAR implementation report — 0.2.1
+# V-CAR implementation report — 0.2.2
 
 ## Delivery status
 
@@ -51,3 +51,6 @@ All instrument scales and values are illustrative with explicit labels; decorati
 
 ## 0.2.1 discoverability and source coverage
 The Global Best Sellers panel displays the public ranked excerpt independent of brand search, supports year changes, and opens a model's brand when clicked. Peugeot manufacturer registration disclosures expand historical model coverage (2021–24); missing years use a separately labeled latest earlier source, never as current-year numbers. No full worldwide least-seller list is claimed.
+
+## 0.2.2 historical coverage and photographs
+2012–2026 year selector plus All Years. Historical rankings use individually linked BSCB and Focus2Move snapshots; 2020 passenger-car scope and 2021 partial data remain distinct. All Years displays sums of known numeric entries with contributing years; no zero imputation or cross-publisher/metric totals. Peugeot 2012–20 consolidated PSA model sales and 2021–24 registration series are shown separately. The May 2018 coverage change is disclosed. Every specific listed model is clickable; class and image are shown only for verified reference mappings, currently 78. Commons imageinfo license/credit must pass an allow-list; title/author strings rendered as text, no untrusted HTML, direct HTTPS Commons links, no closed-license photos. Family-level reference photos may show different trim or generation. Body class can vary by generation or market. Manufacturer compatibility, exact display dimensions/OS, complete global per-model counts and true developer-side access control remain pending.
