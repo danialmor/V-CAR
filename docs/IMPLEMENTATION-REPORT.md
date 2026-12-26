@@ -1,4 +1,4 @@
-# V-CAR implementation report — 0.1.0
+# V-CAR implementation report — 0.2.0
 
 ## Delivery status
 
@@ -12,12 +12,13 @@ Interactive English-language web prototype, intended for a landscape Android car
 | VC-004 Voice | Text command demo, Persian command for fuel reading, voice-first visual placement | Actual speech recognition and synthesis, permissions, native integration and Persian accuracy validation |
 | VC-005 Driving feedback | Sample G-force/torque/RPM instruments, simulated driving-state restrictions | Sensor validation and non-distracting optional feedback; no public-road performance gamification |
 | VC-006 Nearby Music | Opt-in fictional presence, nearby/city/province scope, provider filter, shared-playlist examples, join/leave and first-listener notification simulation | Real presence, secure ephemeral sessions, mutual opt-in/privacy, playlist provider links and permissions, notification/revocation. No redistribution of audio |
-| VC-007 Telemetry | Fictional RPM, torque, consumption, range, efficiency, fuel, coolant, cabin and outside temperature etc. | Read-only OBD-II/OEM integration, per-vehicle support, provenance, units, signal quality |
+| VC-007 Telemetry | 29 fictional numeric readings: speed, RPM, torque, power, fuel, range, oil pressure/temperature, transmission fluid temperature/pressure, hybrid flow and battery, cabin/outside/coolant temperature and others. | Read-only OBD-II/OEM integration, per-vehicle support, provenance, units, signal quality |
 | VC-008 Power Reserve | Modern selectable percentage card with fictional sample | Validated available-power reference, explicit uncertainty; not a guaranteed performance measure |
-| VC-009 Gauge Studio | Select, reorder, choose preset, save layout to browser, home dashboard reflects first three gauges | Native app settings and actual vehicle telemetry; validate landscape touch targets on device |
+| VC-009 Gauge Studio | Select and reorder 29 sample instruments, seven original skins, seven presets, individual overrides, color and moving preview; browser layout settings; first three on home | Native app settings and actual vehicle telemetry; validate landscape touch targets on device |
 | VC-010 Adaptive Lighting | Non-actuating schematic and research explanation | OEM-compatible certified hardware, qualified automotive engineering, regulations and independent safety validation. No real lighting algorithm or recommendation in prototype |
 | VC-011 Cooperative Vehicle Context / V2V | Fictional non-identifying vehicle context preview | Authenticated/certified interoperable V2X if pursued; separate from actual safety control |
 | VC-012 Vehicle Profile | Make/model/year/body/trim fields, optional manual dimensions/source and preview; no profile persistence | Authoritative market/trim-specific catalog, source/year validation and corrections, account/privacy design |
+| VC-013 Car Library | Separate developer preview with brand and year navigation (2021–2026), public ranked excerpts, separate official manufacturer disclosures and source links; 2026 is incomplete | Complete model-by-brand coverage, display dimension/OS/model/trim research, authorized developer profile and server-side role isolation |
 
 ## Source and implementation notes
 
@@ -41,3 +42,9 @@ Interactive English-language web prototype, intended for a landscape Android car
 ## Test scope
 
 Static syntax and structure validation; automated browser smoke checks cover mock interactions and responsive layout, not physical hardware, actual road navigation, media playback, real sensors or security interoperability.
+
+## 0.2.0 design update
+All instrument scales and values are illustrative with explicit labels; decorative red is not a warning, and supported metrics remain vehicle-specific. Browser tests cover appearance selection, needle response to sample change, saved layout and overrides, responsive preview and simulated parked restrictions. No claim of physical head-unit or actual telemetry acceptance.
+
+## Car Library source discipline
+2026 snapshots are January–October (Focus2Move, published 1 December), not year-end. Historical brand quantities are rounded, and source-reported growth values are used without recalculating across differing published snapshots. Model rankings cover public excerpts, not every brand lineup. 2021 compact-car source gives only partial global evidence; ambiguous 2022 ranks are left unknown. 2025 and 2026 exact units may be paywalled. Porsche and Lamborghini customer deliveries are shown separately; Aston Martin wholesales and Ferrari shipments are not comparable with registrations. Model counts unavailable from official sources remain unknown. Public-source research only; this tab is not yet private and contains no private vehicle information. Future true developer-only authorization is not implemented.
