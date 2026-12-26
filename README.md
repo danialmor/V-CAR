@@ -102,3 +102,14 @@ Reference: [Android for Cars](https://developer.android.com/training/cars), [dri
 ## 0.1.0 web prototype
 
 Open [index.html](index.html) through a static server or GitHub Pages when enabled. The interactive web prototype includes the map-first home, voice and media demos, gauge selection and saved layouts, vehicle-profile form, Nearby Music playlist simulation, and research views. [Implementation report](docs/IMPLEMENTATION-REPORT.md) distinguishes working UI, simulation and pending integration. No native APK, actual vehicle connection, actual audio playback or road guidance.
+
+
+## 0.2.0 — Instrument design studio
+
+Seven original skins (Digital Bar, Classic Needle, Orbit Ring, Segmented, Vertical Scale, Vector Sport and Energy Flow), seven presets, 29 simulated measurements, independent per-gauge overrides, decorative accent selections and preview of changing samples. Saved settings are limited to gauge layout and appearance in the browser. Gauge customization remains parked-only. Demo scale limits are not automotive diagnostic thresholds, and no data or controls are connected to the vehicle.
+
+Design references (not copied artwork): [Ford Mustang configurable digital cluster](https://media.ford.com/content/dam/fordmedia/fmea/South-Africa/2022/15%20SEP%2022%20All-New%20Ford%20Mustang%20Redefines%20Driving%20Freedom%20%2802%29.pdf#page=2), [Lamborghini Revuelto HMI](https://www.lamborghini.com/es-en/noticias/the-new-human-machine-interface-of-lamborghini-revuelto), [Porsche Taycan display modes](https://newsroom.porsche.com/en_US/products/taycan/interior-design-18552.html), [Toyota hybrid indicators](https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4%20prime/2023/om42e79u/ch03se010402), [Hyundai N gauges](https://ownersmanual.hyundai.com/ivi/STD_GEN5W/AVNT/EU/English/nmode.html), [Rolls-Royce power reserve reference](https://newsroom.rolls-roycemotorcars.com/102ex---phantom-experimental-electric-press-kit/).
+
+
+## Car Library (VC-013) — developer research preview
+A separate public-source reference, not vehicle telemetry or an authenticated developer area. Choose a year (2021–2025 or 2026 YTD), then brand, view Focus2Move's public global ranking excerpt and separately reported manufacturer data. Public model volumes may be absent, and 2021 has partial model coverage. No source-specific measures are mixed; missing entries are not zero sales. Manufacturer model/trim/year/market-specific display dimensions, head-unit operating systems and compatibility remain future research. A genuine developer-only tab will require server-side authorization; no role or account system is built here. Do not put private information in this public preview.
