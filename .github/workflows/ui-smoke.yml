@@ -1,7 +1,7 @@
 name: V-CAR UI smoke
 on:
   push:
-    branches: [main, feature/ui-0.1.0]
+    branches: [main, feature/ui-0.1.0, feature/gauge-studio-020]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,4 +25,7 @@ jobs:
             desktop.png
             mobile.png
             map-online.png
+            gauge-sport.png
+            gauge-mobile.png
+            car-library.png
           if-no-files-found: ignore
