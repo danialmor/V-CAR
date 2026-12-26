@@ -1,4 +1,4 @@
-# V-CAR implementation report — 0.2.0
+# V-CAR implementation report — 0.2.1
 
 ## Delivery status
 
@@ -48,3 +48,6 @@ All instrument scales and values are illustrative with explicit labels; decorati
 
 ## Car Library source discipline
 2026 snapshots are January–October (Focus2Move, published 1 December), not year-end. Historical brand quantities are rounded, and source-reported growth values are used without recalculating across differing published snapshots. Model rankings cover public excerpts, not every brand lineup. 2021 compact-car source gives only partial global evidence; ambiguous 2022 ranks are left unknown. 2025 and 2026 exact units may be paywalled. Porsche and Lamborghini customer deliveries are shown separately; Aston Martin wholesales and Ferrari shipments are not comparable with registrations. Model counts unavailable from official sources remain unknown. Public-source research only; this tab is not yet private and contains no private vehicle information. Future true developer-only authorization is not implemented.
+
+## 0.2.1 discoverability and source coverage
+The Global Best Sellers panel displays the public ranked excerpt independent of brand search, supports year changes, and opens a model's brand when clicked. Peugeot manufacturer registration disclosures expand historical model coverage (2021–24); missing years use a separately labeled latest earlier source, never as current-year numbers. No full worldwide least-seller list is claimed.
