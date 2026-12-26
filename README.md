@@ -117,3 +117,7 @@ A separate public-source reference, not vehicle telemetry or an authenticated de
 
 ### 0.2.1 — Global Best Sellers
 Car Library opens a direct worldwide model ranking alongside brand search, year-specific, with the published top excerpt and model-to-brand drilldown. Peugeot official worldwide model registrations for 2021–24 added; if the selected year cannot be verified, the latest earlier disclosure is explicitly dated instead of silently substituted.
+
+
+### 0.2.2 — Historical and model research
+Year filter 2012–2026 and All Years. Public global model/brand excerpts preserve publisher and scope, and partial totals count only recorded numeric years; BSCB 2012–13, Focus2Move light-vehicle excerpts, 2020 passenger-car ranking, and 2021 partial evidence remain separate. Peugeot official PSA consolidated sales for 2012–20 and registrations for 2021–24 display in distinct aggregates. PSA coverage changes in May 2018. Vehicle Class and clickable model cards appear for all listed specific model rows; source-identified class/photo coverage is partial. Wikidata P18/Commons imageinfo with runtime license and attribution checks provide family-level reference photos via public endpoints, never a claim of exact generation/trim/year. Verified model cards cover 78 family mappings initially; actual availability varies. Other fields remain unknown. No private developer accounts or compatibility claims.
