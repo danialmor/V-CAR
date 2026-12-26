@@ -113,3 +113,7 @@ Design references (not copied artwork): [Ford Mustang configurable digital clust
 
 ## Car Library (VC-013) — developer research preview
 A separate public-source reference, not vehicle telemetry or an authenticated developer area. Choose a year (2021–2025 or 2026 YTD), then brand, view Focus2Move's public global ranking excerpt and separately reported manufacturer data. Public model volumes may be absent, and 2021 has partial model coverage. No source-specific measures are mixed; missing entries are not zero sales. Manufacturer model/trim/year/market-specific display dimensions, head-unit operating systems and compatibility remain future research. A genuine developer-only tab will require server-side authorization; no role or account system is built here. Do not put private information in this public preview.
+
+
+### 0.2.1 — Global Best Sellers
+Car Library opens a direct worldwide model ranking alongside brand search, year-specific, with the published top excerpt and model-to-brand drilldown. Peugeot official worldwide model registrations for 2021–24 added; if the selected year cannot be verified, the latest earlier disclosure is explicitly dated instead of silently substituted.
